@@ -1,4 +1,12 @@
 ## Unreleased
+
+## 1.8.0 - 2026-09-28
+
+### 变更
+
+- 展示名去掉系列前缀：`metadata.yaml` 的 `display_name` 由「凝心溯溪-临」改为单字 **临**；核的可信登记、页面标题、`desc` 前缀与文档同步（系列归属仍由 `desc` / `short_desc` 里的「凝心溯溪系列」措辞承载）。
+- `.gitignore` 增加 macOS / Windows 产物忽略（`.DS_Store`、`._*`、`Thumbs.db`、`Desktop.ini` 等）。
+
 ## 1.7.8 - 2026-09-21
 
 ### 新增

@@ -1,6 +1,6 @@
 # AstrBot Embodiment Bridge 客户端接口文档
 
-本文档面向实现 Protocol 1.0 的具身客户端；当前官方客户端“伴夏”运行于 Meta Quest 3，并实现 PMX/VMD。插件作者为 `qsbb`，展示名为“凝心溯溪-临”。
+本文档面向实现 Protocol 1.0 的具身客户端；当前官方客户端“伴夏”运行于 Meta Quest 3，并实现 PMX/VMD。插件作者为 `qsbb`，展示名为“临”。
 
 本机 AstrBot/Unity 部署步骤、安全配置和 curl 联调命令见 [LOCAL_INTEGRATION_CN.md](LOCAL_INTEGRATION_CN.md)。可执行协议样本位于 [`fixtures/protocol_v1/`](../fixtures/protocol_v1/)。
 

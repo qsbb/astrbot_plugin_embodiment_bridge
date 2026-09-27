@@ -3,3 +3,12 @@ __pycache__/
 .ruff_cache/
 .tmp_*/
 *.py[cod]
+
+# OS 产物（macOS / Windows）
+.DS_Store
+._*
+.AppleDouble
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini

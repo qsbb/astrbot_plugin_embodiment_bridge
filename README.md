@@ -1,6 +1,6 @@
-# 凝心溯溪-临
+# 临
 
-![凝心溯溪-临](logo.png)
+![临](logo.png)
 
 > 让虚拟角色走进现实空间的具身桥接：连接 VR/MR、桌面角色与实体设备，支持实时对话、语音、动作、表情、触碰和空间感知。
 
@@ -42,7 +42,7 @@
 
 | 项目 | 职责 | 仓库 |
 |---|---|---|
-| 凝心溯溪-临 | AstrBot 消息链、身份授权、配对、STT/TTS、动作意图和诊断 | [qsbb/astrbot_plugin_embodiment_bridge](https://github.com/qsbb/astrbot_plugin_embodiment_bridge) |
+| 临 | AstrBot 消息链、身份授权、配对、STT/TTS、动作意图和诊断 | [qsbb/astrbot_plugin_embodiment_bridge](https://github.com/qsbb/astrbot_plugin_embodiment_bridge) |
 | 伴夏（Banxia） | Unity/XR 客户端、PMX/VMD、手追、物理接触、彩透、房间理解和音频播放 | [qsbb/banxia](https://github.com/qsbb/banxia) |
 
 伴夏是 Protocol 1.0 的参考客户端，不是唯一客户端。第三方客户端遵守认证、事件顺序、音频格式和意图白名单后，也可以复用本插件；两个项目保持独立版本和独立发布。
@@ -51,7 +51,7 @@
 
 ```mermaid
 flowchart LR
-    C["伴夏或其他具身客户端"] -->|"HTTP：文字、PCM16、交互事实"| B["凝心溯溪-临"]
+    C["伴夏或其他具身客户端"] -->|"HTTP：文字、PCM16、交互事实"| B["临"]
     B -->|"服务端规范身份"| E["AstrBot EventBus"]
     E --> P["人格、记忆、知识、工具与后处理"]
     P --> E

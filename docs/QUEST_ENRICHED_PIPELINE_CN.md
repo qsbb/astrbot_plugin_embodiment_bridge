@@ -1,7 +1,7 @@
 # Quest 专用富化直管链 · 开发方案
 
 > 状态：**已实现（P0–P3 完成，待部署验证）**
-> 归属插件：astrbot_plugin_embodiment_bridge（凝心溯溪-临，系列插件，可修改）
+> 归属插件：astrbot_plugin_embodiment_bridge（临，系列插件，可修改）
 > 关联分析：`/data/dsh/home/dsh/optimization_plan.md`（根因与 memory_companion 优化建议，由用户另行提 PR）
 
 ---
@@ -402,7 +402,7 @@ async def _decide_and_deliver(...):
 
 1. 本地 `astrbot_plugin_embodiment_bridge` 仓库分阶段提交（分支 main）；
 2. 推送到 GitHub；
-3. **明确告知需更新插件：凝心溯溪-临（embodiment_bridge）**，由你手动更新到远端 AstrBot；
+3. **明确告知需更新插件：临（embodiment_bridge）**，由你手动更新到远端 AstrBot；
 4. 你在临的 **operator 页面**将「Quest 链路模式」切到 `bridge` 或 `auto`（页面按模式条件显隐对应设置区）；灰度验证稳定后可长期开启。
 
 > 硬约束自查：本方案仅修改/新增临（embodiment_bridge）内文件，不触碰 AstrBot 核心、容器、或任何非系列插件源码。
