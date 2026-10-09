@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light" />
   <link rel="icon" href="data:," />
   <title>临｜具身服务控制台</title>
-  <link rel="stylesheet" href="./style.css?v=1.8.1-1" />
-  <link rel="stylesheet" href="./series-ui.css?v=1.8.1-1" />
+  <link rel="stylesheet" href="./style.css?v=1.8.2-1" />
+  <link rel="stylesheet" href="./series-ui.css?v=1.8.2-1" />
   </head>
 <body data-series-ui="1">
   <main class="shell">
@@ -68,13 +68,15 @@
           <input id="fast-action-enabled" class="si-toggle" type="checkbox" checked />
           <span>启用异步快速动作</span>
         </label>
-        <label for="fast-action-provider-id">快速动作模型服务商</label>
-        <select id="fast-action-provider-id" disabled>
-          <option value="">正在读取可用模型</option>
-        </select>
-        <label for="fast-action-timeout-seconds">动作模型超时（秒）</label>
-        <input id="fast-action-timeout-seconds" type="number" min="0.5" max="15" step="0.1" value="6" inputmode="decimal" />
-        <p id="fast-action-timeout-help" class="field-help">有效超时：读取中。旧版未标记的4秒默认会按6秒运行；保存后会记录当前策略版本。</p>
+        <div id="fast-action-detail-fields">
+          <label for="fast-action-provider-id">快速动作模型服务商</label>
+          <select id="fast-action-provider-id" disabled>
+            <option value="">正在读取可用模型</option>
+          </select>
+          <label for="fast-action-timeout-seconds">动作模型超时（秒）</label>
+          <input id="fast-action-timeout-seconds" type="number" min="0.5" max="15" step="0.1" value="6" inputmode="decimal" />
+          <p id="fast-action-timeout-help" class="field-help">有效超时：读取中。旧版未标记的4秒默认会按6秒运行；保存后会记录当前策略版本。</p>
+        </div>
         <p id="fast-action-status" class="field-status" role="status">尚未读取</p>
         <button id="save-fast-action-button" class="primary" type="button" aria-busy="false" disabled>保存快速动作设置</button>
       </section>
@@ -110,11 +112,11 @@
         <details id="tts-advanced" class="tts-advanced">
           <summary id="tts-advanced-toggle">高级：超时与时长上限 <span>一般保持默认即可</span></summary>
           <div class="field-grid">
-            <div>
+            <div id="tts-timeout-field">
               <label for="tts-timeout-seconds">单次合成超时（秒）</label>
               <input id="tts-timeout-seconds" type="number" min="1" max="120" step="1" value="60" inputmode="decimal" />
             </div>
-            <div>
+            <div id="tts-max-audio-field">
               <label for="tts-max-audio-seconds">单轮语音最长（秒）</label>
               <input id="tts-max-audio-seconds" type="number" min="5" max="300" step="1" value="120" inputmode="numeric" />
             </div>
@@ -199,11 +201,13 @@
           <input id="quest-tool-filter-enabled" class="si-toggle" type="checkbox" checked />
           <span>启用 Quest 工具过滤</span>
         </label>
-        <div id="quest-tool-filter-mode" class="segmented-control tool-filter-mode" role="radiogroup" aria-label="工具过滤模式">
-          <button id="quest-tool-filter-mode-observe" class="segment active" type="button" role="radio" aria-checked="true" data-tool-filter-mode="observe">observe · 只观测</button>
-          <button id="quest-tool-filter-mode-enforce" class="segment" type="button" role="radio" aria-checked="false" data-tool-filter-mode="enforce">enforce · 真拦截</button>
+        <div id="quest-tool-filter-options">
+          <div id="quest-tool-filter-mode" class="segmented-control tool-filter-mode" role="radiogroup" aria-label="工具过滤模式">
+            <button id="quest-tool-filter-mode-observe" class="segment active" type="button" role="radio" aria-checked="true" data-tool-filter-mode="observe">observe · 只观测</button>
+            <button id="quest-tool-filter-mode-enforce" class="segment" type="button" role="radio" aria-checked="false" data-tool-filter-mode="enforce">enforce · 真拦截</button>
+          </div>
+          <p id="quest-tool-filter-mode-help" class="field-help">observe 只观测不拦截，建议先观测数日再切 enforce；观测记录可在「运行」标签的诊断事件中查看。</p>
         </div>
-        <p id="quest-tool-filter-mode-help" class="field-help">observe 只观测不拦截，建议先观测数日再切 enforce；观测记录可在「运行」标签的诊断事件中查看。</p>
         <p id="quest-tool-filter-status" class="field-status" role="status">尚未读取</p>
         <button id="save-quest-tool-filter-button" class="primary" type="button" aria-busy="false" disabled>保存工具过滤</button>
       </section>
@@ -216,8 +220,10 @@
           <input id="enable-global-knowledge" class="si-toggle" type="checkbox" checked />
           <span>读取「知」的全局知识（仅 global 域，不含私人用户域）</span>
         </label>
-        <label for="global-knowledge-top-k">每轮最多带入的知识条数（1-10）</label>
-        <input id="global-knowledge-top-k" type="number" min="1" max="10" step="1" value="5" inputmode="numeric" />
+        <div id="global-knowledge-options">
+          <label for="global-knowledge-top-k">每轮最多带入的知识条数（1-10）</label>
+          <input id="global-knowledge-top-k" type="number" min="1" max="10" step="1" value="5" inputmode="numeric" />
+        </div>
         <label class="mode-switch" for="enable-environment-context">
           <input id="enable-environment-context" class="si-toggle" type="checkbox" checked />
           <span>读取「境」的缓存环境事实（只读缓存，不触发联网）</span>
@@ -709,7 +715,7 @@
     </div>
 
   <script src="/api/plugin/page/bridge-sdk.js"></script>
-  <script src="./series-ui.js?v=1.8.1-1"></script>
-  <script type="module" src="./app.js?v=1.8.1-1"></script>
+  <script src="./series-ui.js?v=1.8.2-1"></script>
+  <script type="module" src="./app.js?v=1.8.2-1"></script>
 </body>
 </html>

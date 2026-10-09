@@ -654,6 +654,12 @@ function selectedQuestToolFilterMode() {
   return mode === "enforce" ? "enforce" : "observe";
 }
 
+function syncQuestToolFilterConditionalUI() {
+  const enabled = document.getElementById("quest-tool-filter-enabled")?.checked === true;
+  const options = document.getElementById("quest-tool-filter-options");
+  if (options) options.hidden = !enabled;
+}
+
 function renderQuestToolFilterSettings(settings) {
   questToolFilterSettings = settings || {};
   const enabledSwitch = document.getElementById("quest-tool-filter-enabled");
@@ -664,6 +670,7 @@ function renderQuestToolFilterSettings(settings) {
   const writable = questToolFilterSettings.config_writable === true;
   enabledSwitch.checked = questToolFilterSettings.enabled !== false;
   enabledSwitch.disabled = !writable;
+  syncQuestToolFilterConditionalUI();
   setQuestToolFilterMode(
     questToolFilterSettings.mode === "enforce" ? "enforce" : "observe"
   );
@@ -738,6 +745,8 @@ function renderKnowledgeEnvironmentSettings(settings) {
   [knowledgeSwitch, topKInput, environmentSwitch, button].forEach((node) => {
     node.disabled = !writable;
   });
+  const knowledgeOptions = document.getElementById("global-knowledge-options");
+  if (knowledgeOptions) knowledgeOptions.hidden = !knowledgeSwitch.checked;
   if (!writable) {
     status.textContent = "当前 AstrBot 配置对象不支持安全保存。";
     return;
@@ -816,6 +825,9 @@ function renderFastActionSettings(settings) {
       (fastActionSettings.timeout_migrated === true ? " · 旧4秒策略已安全迁移到6秒" : "")
     : "有效超时：读取中";
   button.disabled = !writable || (enabled && !select.value);
+  // 条件展示：关闭快速动作时收起模型与超时设置（仅影响展示）。
+  const detailFields = document.getElementById("fast-action-detail-fields");
+  if (detailFields) detailFields.hidden = !enabled;
 
   const messages = {
     ready: "快速动作模型已就绪，动作与主回复会并行处理。",
@@ -939,6 +951,17 @@ function ttsStatusMessage(settings) {
   return "「声」与 AstrBot TTS 当前均不可用；语音输出暂不可用。";
 }
 
+function syncTtsConditionalFields() {
+  const voiceHubEnabled = document.getElementById("voice-hub-tts-enabled")?.checked === true;
+  const astrbotEnabled = document.getElementById("astrbot-tts-enabled")?.checked === true;
+  const timeoutField = document.getElementById("tts-timeout-field");
+  const maxAudioField = document.getElementById("tts-max-audio-field");
+  const advanced = document.getElementById("tts-advanced");
+  if (timeoutField) timeoutField.hidden = !astrbotEnabled;
+  if (maxAudioField) maxAudioField.hidden = !(voiceHubEnabled || astrbotEnabled);
+  if (advanced) advanced.hidden = !(voiceHubEnabled || astrbotEnabled);
+}
+
 function renderTtsSettings(settings) {
   ttsSettings = settings || {};
   const voiceHubSwitch = document.getElementById("voice-hub-tts-enabled");
@@ -952,6 +975,7 @@ function renderTtsSettings(settings) {
   const writable = ttsSettings.config_writable === true;
   voiceHubSwitch.checked = ttsSettings.enable_voice_hub_tts === true;
   astrbotSwitch.checked = ttsSettings.enable_astrbot_tts === true;
+  syncTtsConditionalFields();
   if (document.activeElement !== timeoutInput) {
     timeoutInput.value = String(Number(ttsSettings.tts_timeout_seconds ?? 60));
   }
@@ -3291,6 +3315,8 @@ function bindEvents() {
       document.getElementById("save-fast-action-button").disabled =
         fastActionSettings?.config_writable !== true ||
         (enabled && !document.getElementById("fast-action-provider-id").value);
+      const detailFields = document.getElementById("fast-action-detail-fields");
+      if (detailFields) detailFields.hidden = !enabled;
     });
   document
     .getElementById("fast-action-provider-id")
@@ -3309,6 +3335,14 @@ function bindEvents() {
   document
     .getElementById("save-stt-button")
     .addEventListener("click", saveSttSettings);
+  ["voice-hub-tts-enabled", "astrbot-tts-enabled"].forEach((id) => {
+    document.getElementById(id).addEventListener("change", syncTtsConditionalFields);
+  });
+  document.getElementById("quest-tool-filter-enabled").addEventListener("change", syncQuestToolFilterConditionalUI);
+  document.getElementById("enable-global-knowledge").addEventListener("change", () => {
+    const options = document.getElementById("global-knowledge-options");
+    if (options) options.hidden = !document.getElementById("enable-global-knowledge").checked;
+  });
   document
     .getElementById("save-tts-button")
     .addEventListener("click", saveTtsSettings);

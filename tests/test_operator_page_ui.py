@@ -22,9 +22,9 @@ def test_operator_page_is_discoverable_and_uses_page_bridge() -> None:
 
     html = (PAGE_ROOT / "index.html").read_text(encoding="utf-8")
     assert '<script src="/api/plugin/page/bridge-sdk.js"></script>' in html
-    assert '<script type="module" src="./app.js?v=1.8.1-1"></script>' in html
-    assert '<link rel="stylesheet" href="./style.css?v=1.8.1-1" />' in html
-    assert html.index("bridge-sdk.js") < html.index("./app.js?v=1.8.1-1")
+    assert '<script type="module" src="./app.js?v=1.8.2-1"></script>' in html
+    assert '<link rel="stylesheet" href="./style.css?v=1.8.2-1" />' in html
+    assert html.index("bridge-sdk.js") < html.index("./app.js?v=1.8.2-1")
     assert "临｜具身服务控制台" in html
     assert 'id="startup-error"' in html
     assert 'role="alert"' in html
@@ -887,3 +887,27 @@ def test_operator_page_service_panel_and_version_field_stay_backward_compatible(
     assert 'versionNode.textContent = version ? `v${version}` : "未上报";' in js
     assert 'const summaryPlatform = document.getElementById("summary-platform");' in js
     assert 'summaryPlatform.textContent = selected' in js
+
+
+def test_fast_action_detail_fields_are_conditional() -> None:
+    """关闭快速动作时收起模型/超时设置（仅展示层，不改配置语义）。"""
+    html = (PAGE_ROOT / "index.html").read_text(encoding="utf-8")
+    js = (PAGE_ROOT / "app.js").read_text(encoding="utf-8")
+    assert 'id="fast-action-detail-fields"' in html
+    assert 'detailFields.hidden = !enabled;' in js
+    assert 'document.getElementById("fast-action-detail-fields")' in js
+
+
+def test_optional_controls_are_hidden_when_parent_feature_is_off() -> None:
+    html = (PAGE_ROOT / "index.html").read_text(encoding="utf-8")
+    js = (PAGE_ROOT / "app.js").read_text(encoding="utf-8")
+    assert 'id="quest-tool-filter-options"' in html
+    assert 'id="global-knowledge-options"' in html
+    assert 'id="tts-timeout-field"' in html
+    assert 'id="tts-max-audio-field"' in html
+    assert "function syncQuestToolFilterConditionalUI()" in js
+    assert 'options.hidden = !enabled' in js
+    assert 'knowledgeOptions.hidden = !knowledgeSwitch.checked' in js
+    assert 'timeoutField.hidden = !astrbotEnabled' in js
+    assert 'maxAudioField.hidden = !(voiceHubEnabled || astrbotEnabled)' in js
+    assert 'document.getElementById("quest-tool-filter-enabled").addEventListener("change", syncQuestToolFilterConditionalUI)' in js
